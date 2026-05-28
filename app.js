@@ -10,10 +10,78 @@ btn.addEventListener("click", async () => {
     img.src=imgUrl;
     //img.setAttribute("src",imgUrl);
 });
+let btn2=document.querySelector("#get-country-info");
+btn2.addEventListener("click", async () => {
+    let country=document.querySelector("#country-input").value;
+    console.log(country);
+
+    let colleges=await getColleges(country);
+    // console.log(colleges);
+
+    showColleges(colleges);
+});
+
+let url4="http://universities.hipolabs.com/search?country=india";
+
+function showColleges(colleges){
+    let list=document.querySelector("#country-results");
+    list.innerText="";
+    for(let college of colleges){
+        console.log(college.name);
+        let li=document.createElement("li");
+        li.textContent=college.name;
+        list.appendChild(li);
+    }
+}
+
+let btn3=document.querySelector("#get-college-info-by-state");
+btn3.addEventListener("click", async () => {
+    let state=document.querySelector("#state-input").value;
+    console.log(state);
+    let colleges=await getCollegesByState();
+    showCollegesbyState(colleges);
+});    
+function showCollegesbyState(colleges){
+    let list=document.querySelector("#college-results-state");
+    list.innerText="";
+    for(let college of colleges){
+        console.log(college);
+        let li=document.createElement("li");
+        li.textContent=college.name;
+        list.appendChild(li);
+    }
+}
+
+let state="delhi";
+
+async function getCollegesByState(){
+    try{
+        let res=await axios.get(url4);
+        return res.data;
+        // console.log(res.data);
+    }catch(error){
+        console.log(error);
+        return [];
+    }
+}
+
+let url3="http://universities.hipolabs.com/search?country=";
 
 let url2="https://dog.ceo/api/breeds/image/random";
 
 let url ="https://catfact.ninja/fact";
+
+// let country="nepal";
+
+async function getColleges(country){
+    try{
+        let res=await axios.get(url3+country);
+        return res.data;
+    }catch(error){
+        console.log(error);
+        return [];
+    }
+}
 
 async function getFacts(){
     try{
